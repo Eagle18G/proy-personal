@@ -1,0 +1,28 @@
+# Entorno virtual de Python
+.venv/
+venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos de entorno y credenciales (Seguridad)
+.env
+
+# Archivos temporales de Microsoft Office (Excel, Word)
+~$*.xlsx
+~$*.docx
+
+# Archivos temporales y compilaciones de C# / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Instrucciones y directrices del proyecto (Skills de IA)
+.skills/
