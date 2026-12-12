@@ -1,0 +1,27 @@
+# Normalizar finales de línea: LF en el repo, CRLF en scripts de Windows
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binarios: no normalizar ni comparar como texto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.mdb binary
+*.accdb binary
+*.xlsx binary
+*.docx binary
+*.jar binary
+*.class binary
+*.exe binary
+*.dll binary
+*.mp3 binary
+*.m4a binary
+*.wav binary
+*.zip binary
+*.rar binary

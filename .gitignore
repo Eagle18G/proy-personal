@@ -1,0 +1,72 @@
+# =====================================================================
+# proy-personal — reglas globales del repositorio
+# Cada proyecto puede sumar su propio .gitignore; estas son las comunes.
+# =====================================================================
+
+# --- Dependencias y entornos virtuales (nunca versionar) ---
+node_modules/
+.venv/
+venv/
+env/
+whisperx-env/
+
+# --- Cachés y artefactos de compilación ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.class
+*.o
+*.ow
+*.obj
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+
+# --- Secretos y configuración local ---
+.env
+.env.*
+!.env.example
+
+# --- Ejecutables y archivos generados ---
+*.exe
+*.dll
+*.log
+*.tmp
+*.temp
+
+# --- Archivos comprimidos / respaldos ---
+*.rar
+*.zip
+*.7z
+
+# --- Herramientas y carpetas de IA/agentes (no son parte del proyecto) ---
+.skills/
+.agents/
+.qodo/
+.gemini/
+herramientas/
+jflex-*/
+
+# --- Datos personales: audios y transcripciones quedan en local ---
+Audios/
+Transcripciones/
+
+# --- Resultados de tests / reportes ---
+test-results/
+playwright-report/
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Temporales de Office ---
+~$*

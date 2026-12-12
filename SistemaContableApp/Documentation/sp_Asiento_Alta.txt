@@ -1,0 +1,40 @@
+Text                                                                                                                                                                                                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE   PROCEDURE sp_Asiento_Alta
+    @id_periodo  INT,
+    @id_usuario  INT,
+    @fecha       DATE,
+    @descripcion VARCHAR(255),
+    @TipoAsiento VARCHAR(20),
+    @Monto       DECIMAL(18,2),
+    @Detalles    dbo.DetalleAsientoTVP READONLY,
+    @Nuevo
+ID     INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        BEGIN TRAN;
+
+        INSERT INTO AsientoContable(id_periodo, id_usuario, fecha, descripcion, estado_a, TipoAsiento, Monto)
+        VALUES (@id_periodo, @id_usuario, @fecha, @descripcion,
+ 'ACTIVO', @TipoAsiento, @Monto);
+        SET @NuevoID = SCOPE_IDENTITY();
+
+        INSERT INTO DetalleAsiento(id_asiento, id_cuenta, debe, haber)
+        SELECT @NuevoID, id_cuenta, debe, haber
+        FROM @Detalles;
+
+        IF dbo.fn_AsientoCuadrado(@
+NuevoID) = 0
+            THROW 50002, 'El asiento no cuadra.', 1;
+
+        COMMIT;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK;
+        THROW;
+    END CATCH
+END;
+                                                                                            
